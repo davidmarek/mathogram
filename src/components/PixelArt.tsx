@@ -46,12 +46,14 @@ export function PixelGrid({
   solved,
   activeRow,
   latest,
+  hideColumnNumbers,
   t,
 }: {
   puzzle: Puzzle;
   solved: string[];
   activeRow?: number;
   latest?: string;
+  hideColumnNumbers: boolean;
   t: Messages;
 }) {
   const revealed = new Set(solved);
@@ -68,7 +70,7 @@ export function PixelGrid({
         <span />
         {Array.from({ length: puzzle.width }, (_, col) => (
           <span className="axis" key={`col-${col}`}>
-            {col + 1}
+            {hideColumnNumbers ? null : col + 1}
           </span>
         ))}
         {Array.from({ length: puzzle.height }, (_, index) => {

@@ -41,6 +41,7 @@ function inProgress(): Progress {
     version: 1,
     language: 'cs',
     showRowHints: true,
+    hideCountingAids: false,
     theme: 'system',
     exercises: 'picture',
     attempts: {
@@ -197,6 +198,26 @@ describe('progress persistence', () => {
     const storage = memoryStorage();
     saveProgress(storage, progress);
     expect(loadProgress(storage, 'en')).toEqual({ progress, notice: null });
+  });
+
+  it.each([true, false])(
+    'persists hidden counting aids %s and keeps it when resetting the collection',
+    (hideCountingAids) => {
+      const progress = { ...inProgress(), hideCountingAids };
+      const storage = memoryStorage();
+      saveProgress(storage, progress);
+      expect(loadProgress(storage, 'en')).toEqual({ progress, notice: null });
+      expect(resetAllProgress(progress).hideCountingAids).toBe(
+        hideCountingAids,
+      );
+    },
+  );
+
+  it('keeps counting aids visible for older saves without discarding progress', () => {
+    const progress = inProgress();
+    const legacy: Partial<Progress> = { ...progress };
+    delete legacy.hideCountingAids;
+    expect(load(legacy)).toEqual({ progress, notice: null });
   });
 
   it.each(['system', 'light', 'dark'] as const)(
@@ -410,6 +431,17 @@ describe('independent recovery', () => {
     (showRowHints) => {
       const valid = inProgress();
       expect(load({ ...valid, showRowHints })).toEqual({
+        progress: valid,
+        notice: 'recovered',
+      });
+    },
+  );
+
+  it.each([null, 'true', 0, 1, [], {}])(
+    'recovers invalid counting aids preference %j without losing other state',
+    (hideCountingAids) => {
+      const valid = inProgress();
+      expect(load({ ...valid, hideCountingAids })).toEqual({
         progress: valid,
         notice: 'recovered',
       });

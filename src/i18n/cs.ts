@@ -66,7 +66,10 @@ export const cs: Messages = {
   darkTheme: 'Tmavý',
   showRowHints: 'Zobrazovat nápovědu řádku',
   rowHintsHelp:
-    'Zvýrazní řádek pro aktuální příklad a ukáže jeho písmeno. Vypnutím se nápověda skryje. Označení řádků a sloupců zůstane viditelné.',
+    'Zvýrazní řádek pro aktuální příklad a ukáže jeho písmeno. Vypnutím se nápověda skryje. Popisky kolem mřížky se nezmění.',
+  hideCountingAids: 'Skrýt pomůcky k počítání',
+  countingAidsHelp:
+    'Pro každý příklad zamíchá číselná tlačítka a skryje čísla sloupců nad obrázkem, aby se podle nich nedalo odpočítávat. Písmena řádků zůstanou viditelná.',
   close: 'Zavřít',
   howTitle: 'Jak hrát',
   exercisesTitle: 'Příklady',

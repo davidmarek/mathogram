@@ -16,6 +16,8 @@ export interface Progress {
   version: 1;
   language: Language;
   showRowHints: boolean;
+  /** Shuffles the keypad and hides column numbers, which work as number lines. */
+  hideCountingAids: boolean;
   theme: Theme;
   exercises: ExercisePreference;
   attempts: Record<string, Attempt>;
@@ -32,6 +34,7 @@ export function emptyProgress(language: Language): Progress {
     version: 1,
     language,
     showRowHints: true,
+    hideCountingAids: false,
     theme: 'system',
     exercises: 'picture',
     attempts: {},
@@ -51,6 +54,13 @@ function recover(value: unknown, fallbackLanguage: Language): LoadResult {
   if ('showRowHints' in value) {
     if (typeof value.showRowHints === 'boolean') {
       progress.showRowHints = value.showRowHints;
+    } else {
+      recovered = true;
+    }
+  }
+  if ('hideCountingAids' in value) {
+    if (typeof value.hideCountingAids === 'boolean') {
+      progress.hideCountingAids = value.hideCountingAids;
     } else {
       recovered = true;
     }
@@ -193,6 +203,7 @@ export function saveProgress(
   if (
     validated.notice !== null ||
     typeof progress.showRowHints !== 'boolean' ||
+    typeof progress.hideCountingAids !== 'boolean' ||
     progress.theme !== validated.progress.theme ||
     !sameExercises(progress.exercises, validated.progress.exercises)
   ) {
@@ -221,6 +232,7 @@ export function resetAllProgress(progress: Progress): Progress {
   return {
     ...emptyProgress(progress.language),
     showRowHints: progress.showRowHints,
+    hideCountingAids: progress.hideCountingAids,
     theme: progress.theme,
     exercises: progress.exercises,
   };

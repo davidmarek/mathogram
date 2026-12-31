@@ -9,6 +9,7 @@ import {
 import type { ArithmeticRules } from './arithmetic';
 import { isRecord, validatePuzzle } from './puzzle';
 import type { Equation, Puzzle } from './puzzle';
+import { randomIndex, shuffle } from './shuffle';
 
 export interface Attempt {
   puzzleId: string;
@@ -32,14 +33,6 @@ export function fitsRules(
   return rules === undefined || largestColumn(puzzle) <= rules.maxNumber;
 }
 
-function randomIndex(length: number, random: () => number): number {
-  const value = random();
-  if (!Number.isFinite(value) || value < 0 || value >= 1) {
-    throw new RangeError('Random source must return a number in [0, 1).');
-  }
-  return Math.floor(value * length);
-}
-
 function equationKey({ a, op, b, op2, d }: Equation): string {
   return `${a}${op}${b}${op2 === undefined ? '' : `${op2}${d}`}`;
 }
@@ -55,13 +48,7 @@ export function createAttempt(
     (!isValidRules(rules) || !fitsRules(puzzle, rules))
   )
     throw new RangeError('Puzzle needs larger numbers than these rules allow.');
-  const pixels = [...puzzle.pixels];
-  for (let index = pixels.length - 1; index > 0; index -= 1) {
-    const other = randomIndex(index + 1, random);
-    const current = pixels[index]!;
-    pixels[index] = pixels[other]!;
-    pixels[other] = current;
-  }
+  const pixels = shuffle(puzzle.pixels, random);
   const candidates = rules
     ? enumerateRuleEquations(rules)
     : enumerateEquations(puzzle.intro, puzzle.threeNumbers);

@@ -13,6 +13,7 @@ import {
 import { MAX_LIMIT, MIN_LIMIT } from './domain/arithmetic';
 import type { ArithmeticRules } from './domain/arithmetic';
 import { PixelArt, PixelGrid } from './components/PixelArt';
+import { Keypad } from './components/Keypad';
 import { Modal } from './components/Modal';
 import { detectLanguage, messages } from './i18n';
 import {
@@ -76,6 +77,7 @@ function settingValues(
     language: progress.language,
     theme: progress.theme,
     rowHints: progress.showRowHints,
+    hideCountingAids: progress.hideCountingAids,
     ...(exercises === 'picture'
       ? { exercises: 'picture' }
       : { exercises: 'custom', ...exercises }),
@@ -680,6 +682,7 @@ export function App() {
                   solved={attempt.solved}
                   activeRow={activeRow}
                   latest={latest}
+                  hideColumnNumbers={progress.hideCountingAids}
                   t={t}
                 />
                 <p className="picture-caption">
@@ -778,37 +781,15 @@ export function App() {
                     <span>{t.gentle}</span>
                   )}
                 </div>
-                <div className="keypad">
-                  {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((digit) => (
-                    <button
-                      key={digit}
-                      type="button"
-                      disabled={pending}
-                      onClick={() => editAnswer(answer + digit)}
-                    >
-                      {digit}
-                    </button>
-                  ))}
-                  <span className="keypad-decoration" aria-hidden="true">
-                    ✿
-                  </span>
-                  <button
-                    type="button"
-                    disabled={pending}
-                    onClick={() => editAnswer(answer + '0')}
-                  >
-                    0
-                  </button>
-                  <button
-                    type="button"
-                    className="erase-button"
-                    disabled={pending || !answer}
-                    aria-label={t.erase}
-                    onClick={() => editAnswer(answer.slice(0, -1))}
-                  >
-                    ⌫
-                  </button>
-                </div>
+                <Keypad
+                  key={`${reviewing}:${current?.pixelId}`}
+                  shuffled={progress.hideCountingAids}
+                  disabled={pending}
+                  canErase={answer !== ''}
+                  onDigit={(digit) => editAnswer(answer + digit)}
+                  onErase={() => editAnswer(answer.slice(0, -1))}
+                  t={t}
+                />
                 <button
                   className="primary check-button"
                   type="submit"
@@ -928,6 +909,21 @@ export function App() {
                 {t.showRowHints}
               </label>
               <p id="row-hints-help">{t.rowHintsHelp}</p>
+              <label className="hint-setting">
+                <input
+                  type="checkbox"
+                  checked={progress.hideCountingAids}
+                  aria-describedby="counting-aids-help"
+                  onChange={(event) =>
+                    store({
+                      ...progressRef.current,
+                      hideCountingAids: event.target.checked,
+                    })
+                  }
+                />
+                {t.hideCountingAids}
+              </label>
+              <p id="counting-aids-help">{t.countingAidsHelp}</p>
               <h3>{t.exercisesTitle}</h3>
               <label className="language-setting">
                 {t.exerciseMode}
