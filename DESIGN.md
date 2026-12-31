@@ -213,7 +213,7 @@ Capsule-shaped actions and signposts recur alongside soft island silhouettes. Pi
 
 ### Keypad
 
-- **Number keys:** Three-column grid of soft green pills with thin borders and a small lower shadow; the erase action is visually quieter, and a small flower glyph occupies the remaining key slot.
+- **Number keys:** Three-column grid of soft green pills with thin borders and a small lower shadow; the erase action is visually quieter, and a small flower glyph occupies the remaining key slot. With counting aids hidden, only the digits change places; the flower and erase action stay put.
 
 ## Do's and Don'ts
 

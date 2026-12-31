@@ -212,6 +212,7 @@ describe('optional analytics', () => {
     trackSettingChanged('language', 'cs');
     trackSettingChanged('theme', 'dark');
     trackSettingChanged('rowHints', false);
+    trackSettingChanged('hideCountingAids', true);
     trackSettingChanged('exercises', 'custom');
     trackSettingChanged('maxNumber', 12);
     trackSettingChanged('crossTen', true);
@@ -219,6 +220,7 @@ describe('optional analytics', () => {
     trackSettingChanged('language', 'de');
     trackSettingChanged('theme', 'neon');
     trackSettingChanged('rowHints', 'yes');
+    trackSettingChanged('hideCountingAids', 'yes');
     trackSettingChanged('maxNumber', 9);
     trackSettingChanged('maxNumber', 21);
     trackSettingChanged('maxNumber', 12.5);
@@ -238,6 +240,7 @@ describe('optional analytics', () => {
           ['language', 'cs'],
           ['theme', 'dark'],
           ['rowHints', false],
+          ['hideCountingAids', true],
           ['exercises', 'custom'],
           ['maxNumber', 12],
           ['crossTen', true],

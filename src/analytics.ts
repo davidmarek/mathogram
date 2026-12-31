@@ -146,6 +146,7 @@ const settingValues: Record<string, (value: unknown) => boolean> = {
   language: (value) => value === 'en' || value === 'cs',
   theme: (value) => value === 'system' || value === 'light' || value === 'dark',
   rowHints: (value) => typeof value === 'boolean',
+  hideCountingAids: (value) => typeof value === 'boolean',
   exercises: (value) => value === 'picture' || value === 'custom',
   maxNumber: (value) =>
     Number.isSafeInteger(value) &&
@@ -160,6 +161,7 @@ export type SettingName =
   | 'language'
   | 'theme'
   | 'rowHints'
+  | 'hideCountingAids'
   | 'exercises'
   | 'maxNumber'
   | 'crossTen'

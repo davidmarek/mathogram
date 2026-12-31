@@ -281,6 +281,9 @@ describe('aggregate puzzle analytics', () => {
       target: { value: 'dark' },
     });
     fireEvent.click(screen.getByRole('checkbox', { name: 'Show row hints' }));
+    fireEvent.click(
+      screen.getByRole('checkbox', { name: 'Hide counting aids' }),
+    );
     fireEvent.change(screen.getByRole('combobox', { name: 'Exercise type' }), {
       target: { value: 'crossing' },
     });
@@ -300,6 +303,7 @@ describe('aggregate puzzle analytics', () => {
     expect(analytics.trackSettingChanged.mock.calls).toEqual([
       ['theme', 'dark'],
       ['rowHints', false],
+      ['hideCountingAids', true],
       ['exercises', 'custom'],
       ['maxNumber', 20],
       ['crossTen', true],
@@ -314,7 +318,7 @@ describe('aggregate puzzle analytics', () => {
       'language',
       'cs',
     );
-    expect(analytics.trackSettingChanged).toHaveBeenCalledTimes(10);
+    expect(analytics.trackSettingChanged).toHaveBeenCalledTimes(11);
   });
 
   it('reports each screen once and unfinished pictures when leaving them', () => {
@@ -599,6 +603,59 @@ describe('bilingual gallery and settings', () => {
     expect(document.querySelector('.row-pill')).toBeVisible();
     expect(document.querySelector('.active-row')).toBeVisible();
     view.unmount();
+  });
+  it('hides counting aids: shuffles keys per exercise and removes column numbers', () => {
+    vi.useFakeTimers();
+    let seed = 1;
+    vi.mocked(Math.random).mockImplementation(() => {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647;
+    });
+    const digits = () =>
+      [...document.querySelectorAll('.keypad button:not(.erase-button)')].map(
+        (key) => key.textContent,
+      );
+    const columnNumbers = () =>
+      [...document.querySelectorAll('.axis:not(.row-label)')]
+        .map((label) => label.textContent)
+        .join('');
+    const toggle = () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+      fireEvent.click(
+        screen.getByRole('checkbox', { name: 'Hide counting aids' }),
+      );
+      fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    };
+    const ordered = [...'1234567890'];
+    render(<App />);
+    openFish();
+    expect(digits()).toEqual(ordered);
+    expect(columnNumbers()).toMatch(/^12345678/);
+    toggle();
+    expect(saved().hideCountingAids).toBe(true);
+    expect(columnNumbers()).toBe('');
+    expect(document.querySelector('.row-label')).toHaveTextContent('A');
+    const first = digits();
+    expect(first).not.toEqual(ordered);
+    expect([...first].sort()).toEqual([...ordered].sort());
+
+    // The keys stay put while answering and during feedback.
+    for (const digit of firstAnswer())
+      fireEvent.click(screen.getByRole('button', { name: digit }));
+    expect(screen.getByRole('textbox')).toHaveValue(firstAnswer());
+    expect(digits()).toEqual(first);
+    submit();
+    expect(saved().attempts.fish!.solved).toHaveLength(1);
+    expect(digits()).toEqual(first);
+    act(() => vi.advanceTimersByTime(650));
+    const second = digits();
+    expect(second).not.toEqual(first);
+    expect(second).not.toEqual(ordered);
+    expect(screen.getByRole('textbox')).toHaveFocus();
+
+    toggle();
+    expect(digits()).toEqual(ordered);
+    expect(columnNumbers()).toMatch(/^12345678/);
   });
   it('closes settings by clicking the backdrop, but not inside the dialog', () => {
     render(<App />);

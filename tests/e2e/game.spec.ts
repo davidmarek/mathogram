@@ -297,6 +297,58 @@ test('row hints are optional, accessible, translated and remembered after reopen
   expect((await saved(page)).showRowHints).toBe(true);
 });
 
+test('counting aids can be hidden, and the choice is translated and remembered', async ({
+  page,
+}, testInfo) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./');
+  await page.getByRole('button', { name: /Fish/ }).click();
+  const digits = page.locator('.keypad button:not(.erase-button)');
+  const columns = page.locator('.axis:not(.row-label)');
+  await expect(digits).toHaveText([...'1234567890']);
+  await expect(columns.first()).toHaveText('1');
+  const grid = await page.getByTestId('pixel-grid').boundingBox();
+  await page.getByRole('button', { name: 'Settings' }).click();
+  const setting = page.getByRole('checkbox', { name: 'Hide counting aids' });
+  await expect(setting).not.toBeChecked();
+  expect(
+    (await setting.locator('..').boundingBox())!.height,
+  ).toBeGreaterThanOrEqual(44);
+  await setting.check();
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+  await page.getByRole('button', { name: 'Close' }).click();
+  await expect(columns.filter({ hasText: /\d/ })).toHaveCount(0);
+  await expect(page.locator('.row-label').first()).toHaveText('A');
+  expect((await page.getByTestId('pixel-grid').boundingBox())!.height).toBe(
+    grid!.height,
+  );
+  const order = await digits.allInnerTexts();
+  expect([...order].sort()).toEqual([...'0123456789']);
+  await page.screenshot({
+    path: testInfo.outputPath('hidden-counting-aids.png'),
+    fullPage: true,
+  });
+  await answerEquation(page, true);
+  await expect.poll(() => digits.allInnerTexts()).not.toEqual(order);
+  expect((await saved(page)).attempts.fish!.solved).toHaveLength(1);
+  await page.reload();
+  await page.getByRole('button', { name: /Fish/ }).click();
+  await expect(columns.filter({ hasText: /\d/ })).toHaveCount(0);
+  await page.getByRole('button', { name: /Language: Čeština/ }).click();
+  await page.getByRole('button', { name: 'Nastavení' }).click();
+  const translated = page.getByRole('checkbox', {
+    name: 'Skrýt pomůcky k počítání',
+  });
+  await expect(translated).toBeChecked();
+  await translated.uncheck();
+  await page.getByRole('button', { name: 'Zavřít' }).click();
+  await expect(digits).toHaveText([...'1234567890']);
+  await expect(columns.first()).toHaveText('1');
+});
+
 test('last missed pixel returns after a saved practice exercise without filling twice', async ({
   page,
 }) => {
@@ -488,7 +540,13 @@ for (const [name, width, height] of [
       const dialog = page.getByRole('dialog', { name, exact: true });
       await expect(dialog).toBeVisible();
       if (name === messages.cs.settings) {
-        await expect(dialog.getByRole('checkbox')).toBeVisible();
+        for (const setting of [
+          messages.cs.showRowHints,
+          messages.cs.hideCountingAids,
+        ])
+          await expect(
+            dialog.getByRole('checkbox', { name: setting }),
+          ).toBeVisible();
         await expect(dialog.getByText(messages.cs.howBody)).toHaveCount(0);
       } else {
         await expect(dialog.getByText(messages.cs.howBody)).toBeVisible();

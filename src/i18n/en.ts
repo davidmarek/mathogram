@@ -91,7 +91,12 @@ export const en = {
   // its letter is shown. Turning hints off does not hide grid coordinates.
   showRowHints: 'Show row hints',
   rowHintsHelp:
-    'Highlight the row for the current sum and show its letter. Turn this off to hide the hint. Row and column labels stay visible.',
+    'Highlight the row for the current sum and show its letter. Turn this off to hide the hint. The labels around the grid don’t change.',
+  // Setting for children who count along the keypad or the column numbers
+  // instead of working out the sum. Off by default.
+  hideCountingAids: 'Hide counting aids',
+  countingAidsHelp:
+    'Shuffle the number keys for each sum and hide the column numbers above the picture, so they can’t be used to count along. Row letters stay visible.',
   close: 'Close',
   // Help dialog explaining the normal reveal rule and final-pixel practice.
   howTitle: 'How to play',
