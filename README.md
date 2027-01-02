@@ -40,7 +40,7 @@ are recorded in `PRODUCT.md` and `DESIGN.md`.
 
 ## Run locally
 
-Use **Node 24 LTS**, at least **24.15.0** within the 24.x line, and npm. `.nvmrc` records the reproducible baseline. The lockfile is included. TypeScript 6 is intentional: the maintained TypeScript ESLint parser currently supports TypeScript below 6.1.
+Use **Node 24 LTS**, at least **24.15.0** within the 24.x line, and npm. `.nvmrc` records the reproducible baseline. The lockfile is included.
 
 ```powershell
 npm ci
@@ -226,7 +226,7 @@ Linux CI uses `npx playwright install --with-deps chromium webkit`.
 | Command                                     | Purpose                                                                           |
 | ------------------------------------------- | --------------------------------------------------------------------------------- |
 | `npm run format:check` / `npm run format`   | Check/apply Prettier formatting                                                   |
-| `npm run lint`                              | ESLint, TypeScript and React hooks rules                                          |
+| `npm run lint`                              | Oxlint: TypeScript and React rules, configured in `.oxlintrc.json`                |
 | `npm run typecheck`                         | Strict TypeScript, including tests/configuration                                  |
 | `npm test`                                  | All domain, content, storage, component and lifecycle tests                       |
 | `npm test -- src\domain\arithmetic.test.ts` | Focused exhaustive arithmetic test                                                |
