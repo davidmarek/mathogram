@@ -15,6 +15,8 @@ beforeEach(() => {
   request.mockClear();
   vi.stubGlobal('fetch', request);
   vi.stubGlobal('navigator', { onLine: true });
+  // jsdom versions report different screen sizes; an empty one is never sent.
+  vi.stubGlobal('screen', { width: 0, height: 0 });
   vi.stubEnv('PROD', true);
   vi.stubEnv('BASE_URL', './');
   vi.stubEnv('VITE_ANALYTICS_ENABLED', 'true');
