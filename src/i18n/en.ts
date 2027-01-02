@@ -56,6 +56,7 @@ export const en = {
   'police-car': 'Police car',
   firetruck: 'Firetruck',
   helicopter: 'Helicopter',
+  'golden-pig': 'Golden piglet',
   // Difficulty labels for arithmetic modes, not school grades.
   beginner: 'Beginner',
   standard: 'Standard',

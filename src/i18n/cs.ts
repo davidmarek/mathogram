@@ -41,6 +41,7 @@ export const cs: Messages = {
   'police-car': 'Policejní auto',
   firetruck: 'Hasičské auto',
   helicopter: 'Vrtulník',
+  'golden-pig': 'Zlaté prasátko',
   beginner: 'Pro začátečníky',
   standard: 'Běžná obtížnost',
   advanced: 'Pro pokročilé',

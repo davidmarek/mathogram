@@ -712,6 +712,30 @@ export const puzzles: Puzzle[] = [
     false,
     2,
   ),
+  picture(
+    'golden-pig',
+    10,
+    true,
+    {
+      G: '#F2BE3E',
+      D: '#C98A22',
+      L: '#FFE08A',
+      S: '#F39A7B',
+      N: '#8A4B2E',
+      E: '#28364A',
+    },
+    [
+      '.....DD.DD',
+      '.....DGGGD',
+      'D.GGGGEGE.',
+      '.DGLLGGSSS',
+      '..GLGGGNSN',
+      '..GGGGGSSS',
+      '..GGGGGGG.',
+      '..GG..GG..',
+      '..DD..DD..',
+    ],
+  ),
 ];
 
 if (new Set(puzzles.map(({ id }) => id)).size !== puzzles.length) {
