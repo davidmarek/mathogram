@@ -36,6 +36,7 @@ const puzzleNames = [
   'police-car',
   'firetruck',
   'helicopter',
+  'golden-pig',
 ] as const;
 
 type PuzzleName = (typeof puzzleNames)[number];

@@ -7,7 +7,7 @@ import type { Puzzle } from '../domain/puzzle';
 import { puzzles } from './animals';
 
 describe('original picture content', () => {
-  it('keeps existing pictures and appends fourteen original pictures', () => {
+  it('keeps existing pictures and appends later original pictures', () => {
     expect(puzzles.map(({ name }) => name)).toEqual([
       'fish',
       'butterfly',
@@ -44,8 +44,9 @@ describe('original picture content', () => {
       'police-car',
       'firetruck',
       'helicopter',
+      'golden-pig',
     ]);
-    expect(new Set(puzzles.map(({ id }) => id)).size).toBe(35);
+    expect(new Set(puzzles.map(({ id }) => id)).size).toBe(36);
     expect(puzzles.slice(0, 16).map(({ intro }) => intro)).toEqual([
       true,
       true,
@@ -276,6 +277,13 @@ describe('original picture content', () => {
         length: 82,
         difficulty: 'standard',
         size: 'large',
+      },
+      {
+        id: 'golden-pig',
+        version: 1,
+        length: 57,
+        difficulty: 'beginner',
+        size: 'medium',
       },
     ]);
   });
